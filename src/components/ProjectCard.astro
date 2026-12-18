@@ -3,7 +3,7 @@ import { ui, href, type Lang } from '../lib/i18n';
 
 interface Props {
   slug: string;
-  lang: Lang;
+  lang?: Lang;
   project: {
     title: string;
     summary: string;
@@ -14,7 +14,7 @@ interface Props {
     cover: string | null;
   };
 }
-const { slug, project, lang } = Astro.props;
+const { slug, project, lang = 'en' } = Astro.props;
 const t = ui[lang];
 ---
 <article class="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:border-slate-300 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700" data-area={project.area}>
