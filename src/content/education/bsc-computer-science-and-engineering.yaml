@@ -5,5 +5,5 @@ years: 2019 – 2023
 grade: ''
 showGrade: false
 points:
-  - 'Thesis (grade 4/4): colorectal polyp classification with deep CNN ensembles and explainable AI.'
+  - 'Thesis (grade 4/4): colorectal polyp detection with transfer-learning CNNs and ensembles (best F1 0.871).'
 order: 2

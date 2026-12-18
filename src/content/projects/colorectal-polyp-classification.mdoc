@@ -1,26 +1,57 @@
 ---
-title: Colorectal polyp classification with explainable AI
+title: Colorectal polyp detection with deep CNN ensembles
 summary: >-
-  B.Sc. thesis: classifying colorectal polyps with deep CNN ensembles and
-  explaining the predictions with explainable AI methods. Grade 4/4.
+  B.Sc. thesis: detecting colorectal polyps in endoscopy images with five
+  transfer-learning CNNs and ensembles of them. The best ensemble reached an F1
+  score of 0.871. Grade 4/4.
 area: ml
 year: 2023
-role: Thesis author
-team: B.Sc. thesis group
-context: B.Sc. thesis, BRAC University
+role: Thesis co-author
+team: Team of 4 (B.Sc. thesis)
+context: B.Sc. thesis, BRAC University, Summer 2023
 stack:
   - Python
-  - Deep learning (CNN ensembles)
-  - Explainable AI
+  - TensorFlow / Keras
+  - Transfer learning (CNNs)
+  - Ensemble learning
+  - Swin Transformer
 award: ''
 featured: false
 order: 6
-cover: /images/projects/polyp-xai.svg
-gallery: []
+cover: /images/projects/polyp-ensemble.svg
+gallery:
+  - image: /images/projects/polyp-transfer-learning-results.jpg
+    caption: Results of the five transfer-learning models
+  - image: /images/projects/polyp-weighted-average-ensemble.jpg
+    caption: Weighted average ensemble architecture
+  - image: /images/projects/polyp-comparison-of-results.jpg
+    caption: Single models vs ensembles vs Swin Transformer (F1 score)
 links: []
-codeNote: No public paper or repository.
+codeNote: Thesis report available on request.
 ---
-My bachelor's thesis at BRAC University used ensembles of deep convolutional
-neural networks to classify colorectal polyp images and explainable AI methods
-to show which image regions drove each prediction. It received the top grade,
-4 out of 4.
+## The problem
+
+Colorectal polyps can turn into colorectal cancer, and finding them early
+during colonoscopy depends a lot on the doctor's attention. We asked which deep
+learning model detects polyps most reliably from endoscopy images.
+
+## What we did
+
+We used the Kvasir dataset (7,992 images in 8 classes of the gastrointestinal
+tract, labelled by doctors) and resized the images to 128 x 128 with
+augmentation. We trained five transfer-learning CNNs, Inception V3, ResNet-152,
+ResNet-50, MobileNet-V2 and Res2Net, and an attention-based Swin Transformer.
+Then we combined the CNNs in 26 combinations with three ensemble methods:
+stacking, blending and weighted averaging.
+
+## Result
+
+The best single model was ResNet-152 (F1 0.819). Stacking MobileNet-V2,
+Res2Net and Inception V3 raised the F1 score to **0.871**, better than any
+single model and the Swin Transformer (0.768). The thesis received the top
+grade, 4 out of 4.
+
+## My part
+
+This was a team thesis of four students. I worked on the model
+implementation, the experiments and the report.

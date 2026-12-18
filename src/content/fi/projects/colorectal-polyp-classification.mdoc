@@ -1,13 +1,30 @@
 ---
 key: colorectal-polyp-classification
-title: Paksusuolen polyyppien luokittelu selitettävällä tekoälyllä
-summary: 'Kandidaatintutkielma: paksusuolen polyyppien luokittelu syvien CNN-verkkojen yhdistelmillä ja
-  ennusteiden selittäminen selitettävän tekoälyn menetelmillä. Arvosana 4/4.'
-role: Tutkielman tekijä
-team: Kandidaatintutkielman ryhmä
-context: Kandidaatintutkielma, BRAC-yliopisto
+title: Paksusuolen polyyppien tunnistus syvien CNN-mallien yhdistelmillä
+summary: 'Kandidaatintutkielma: paksusuolen polyyppien tunnistus endoskopiakuvista viidellä siirto-oppimisen
+  CNN-mallilla ja niiden yhdistelmillä. Paras yhdistelmä saavutti F1-arvon 0,871. Arvosana 4/4.'
+role: Tutkielman toinen tekijä
+team: 4 hengen tiimi (kandidaatintutkielma)
+context: Kandidaatintutkielma, BRAC-yliopisto, kesä 2023
 award: ''
-codeNote: Ei julkista artikkelia tai koodia.
-galleryCaptions: []
+codeNote: Tutkielman raportti saatavilla pyynnöstä.
+galleryCaptions:
+- Viiden siirto-oppimismallin tulokset
+- Painotetun keskiarvon yhdistelmämallin arkkitehtuuri
+- Yksittäiset mallit, yhdistelmät ja Swin Transformer (F1-arvo)
 ---
-Kandidaatintutkielmassani BRAC-yliopistossa luokittelin paksusuolen polyyppikuvia syvien konvoluutioneuroverkkojen yhdistelmillä ja näytin selitettävän tekoälyn menetelmillä, mitkä kuvan alueet vaikuttivat kuhunkin ennusteeseen. Tutkielma sai parhaan arvosanan, 4/4.
+## Ongelma
+
+Paksusuolen polyypit voivat kehittyä syöväksi, ja niiden varhainen löytäminen kolonoskopiassa riippuu paljon lääkärin tarkkaavaisuudesta. Selvitimme, mikä syväoppimismalli tunnistaa polyypit luotettavimmin endoskopiakuvista.
+
+## Mitä teimme
+
+Käytimme Kvasir-aineistoa (7 992 lääkärien luokittelemaa kuvaa ruoansulatuskanavasta, 8 luokkaa) ja skaalasimme kuvat kokoon 128 x 128 datan augmentoinnin kanssa. Koulutimme viisi siirto-oppimisen CNN-mallia, Inception V3, ResNet-152, ResNet-50, MobileNet-V2 ja Res2Net, sekä huomiomekanismiin perustuvan Swin Transformerin. Sen jälkeen yhdistimme CNN-malleja 26 eri yhdistelmäksi kolmella menetelmällä: stacking, blending ja painotettu keskiarvo.
+
+## Tulos
+
+Paras yksittäinen malli oli ResNet-152 (F1 0,819). MobileNet-V2:n, Res2Netin ja Inception V3:n stacking-yhdistelmä nosti F1-arvon **0,871**:een, mikä on parempi kuin yksikään yksittäinen malli tai Swin Transformer (0,768). Tutkielma sai parhaan arvosanan, 4/4.
+
+## Oma osuuteni
+
+Tutkielma tehtiin neljän opiskelijan tiiminä. Työskentelin mallien toteutuksen, kokeiden ja raportin parissa.
