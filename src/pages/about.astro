@@ -36,21 +36,24 @@ const testimonials = await getTestimonials();
       </div>
     </section>
 
-    {awards.length > 0 && (
+    {[
+      { title: 'Awards and recognition', items: awards.filter((x) => x.entry.kind === 'award') },
+      { title: 'Certificates, cards and licences', items: awards.filter((x) => x.entry.kind === 'certificate') },
+    ].filter((g) => g.items.length > 0).map((g) => (
       <section class="flex flex-col gap-4">
-        <h2 class="text-2xl font-bold">Awards and certificates</h2>
+        <h2 class="text-2xl font-bold">{g.title}</h2>
         <ul class="flex flex-col gap-4">
-          {awards.map(({ entry: a }) => (
+          {g.items.map(({ entry: a }) => (
             <li class="rounded-2xl border border-slate-200 p-5 dark:border-slate-800">
               <p class="font-semibold">{a.title}</p>
-              <p class="text-sm text-slate-600 dark:text-slate-400">{a.issuer} · {a.date}</p>
+              <p class="text-sm text-slate-600 dark:text-slate-400">{[a.issuer, a.date].filter(Boolean).join(' · ')}</p>
               {a.note && <p class="mt-1.5 leading-relaxed">{a.note}</p>}
               {a.file && <a href={a.file} target="_blank" rel="noopener" class="mt-2 inline-block text-sm font-medium text-accent hover:underline dark:text-blue-300">View certificate</a>}
             </li>
           ))}
         </ul>
       </section>
-    )}
+    ))}
 
     {activities.length > 0 && (
       <section class="flex flex-col gap-4">

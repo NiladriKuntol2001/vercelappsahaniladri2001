@@ -61,6 +61,7 @@ export default config({
       path: 'src/content/skills',
       format: { data: 'yaml' },
       schema: {
+        top: list('Top skills (shown first, highlighted). Keep it to 6-8.'),
         groups: fields.array(
           fields.object({ name: fields.text({ label: 'Group name' }), items: list('Skills') }),
           { label: 'Skill groups', itemLabel: (p) => p.fields.name.value },
@@ -171,8 +172,10 @@ export default config({
           ],
           defaultValue: 'job',
         }),
+        highlight: fields.text({ label: 'One-line achievement (optional)', description: 'Shown in bold under the role, also on the home page.' }),
         points: list('What you did'),
         photo: image('Photo (optional)', 'experience'),
+        certificate: pdf('Experience certificate (optional, check it has no private phone numbers)', 'certificates'),
         order: fields.integer({ label: 'Order (lower comes first)', defaultValue: 10 }),
       },
     }),
@@ -224,8 +227,16 @@ export default config({
       format: { data: 'yaml' },
       schema: {
         title: fields.slug({ name: { label: 'Title' } }),
+        kind: fields.select({
+          label: 'Kind',
+          options: [
+            { label: 'Award or recognition', value: 'award' },
+            { label: 'Certificate, card or licence', value: 'certificate' },
+          ],
+          defaultValue: 'award',
+        }),
         issuer: fields.text({ label: 'Issuer' }),
-        date: fields.text({ label: 'Date', description: 'e.g. "Apr 2026"' }),
+        date: fields.text({ label: 'Date', description: 'e.g. "Apr 2026" or "In progress"' }),
         note: fields.text({ label: 'Short note', multiline: true }),
         file: pdf('Certificate (PDF or image)', 'certificates'),
         highlight: show('Highlight on the home page', false),

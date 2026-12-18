@@ -1,11 +1,11 @@
 name: Niladri Saha
-headline: Full-stack developer with a data side.
-tagline: Full-stack developer · data
+headline: Full-stack software developer building web apps, REST APIs and data pipelines.
+tagline: Full-stack software developer (Python, React, TypeScript)
 intro: >-
-  M.Sc. Computer Science student at Åbo Akademi University (GPA 4.33/5, only the
-  thesis left). Over a year of professional Python backend work, now building
-  full-stack apps with FastAPI, React, TypeScript and PostgreSQL in Turku.
-availability: Open to summer 2027 internships in Finland
+  Finishing my M.Sc. in Computer Science at Åbo Akademi University (thesis,
+  spring 2027). 1+ year as a professional Python backend developer; I build
+  with Python, FastAPI, React, TypeScript, PostgreSQL and Docker.
+availability: Open to junior developer, graduate and internship roles · 2027
 openToWork: true
 photo: /images/profile/niladri-saha.jpg
 city: Turku, Finland

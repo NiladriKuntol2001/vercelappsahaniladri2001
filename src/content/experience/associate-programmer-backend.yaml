@@ -9,4 +9,6 @@ points:
   - Developed and debugged four live web admin projects and three REST APIs in Python and MySQL, contributing over 30% of new features.
   - Built APIs for B2B analytics reporting, admin work management and prescription (Rx) apps, and took a major role in a restaurant point-of-sale (POS) backend.
   - Designed one project end to end with 15+ pages in a Python framework and Tailwind CSS, and met clients regularly to gather requirements in an Agile team.
-order: 3
+order: 1
+highlight: 'Shipped 4 live admin systems and 3 REST APIs in Python and MySQL, and built over 30% of new features.'
+certificate: /files/certificates/Eon_Systems_Experience_Certificate.pdf

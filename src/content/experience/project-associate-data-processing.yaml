@@ -7,3 +7,5 @@ kind: job
 points:
   - Processed about 700 lines of data per day and did quality control of AI image data, with a 0% error rate in February 2024.
 order: 4
+certificate: /files/certificates/Quantanite_Experience_Certificate.pdf
+highlight: 'Kept a 0% error rate in AI image data quality control (Feb 2024).'

@@ -1,10 +1,11 @@
+top: [Python, FastAPI, React, TypeScript, PostgreSQL, Docker, REST APIs, SQL]
 groups:
   - name: Languages
-    items: [Python, TypeScript, JavaScript, SQL, Dafny, C++]
+    items: [Python, TypeScript, JavaScript, SQL, C++, "Dafny (formal verification)"]
   - name: Backend and web
     items: [FastAPI, Django, Node.js / Express, React, REST APIs, SQLAlchemy, JWT auth, OpenAPI / Swagger]
   - name: Data and AI
-    items: [pandas, Data pipelines (medallion), PostgreSQL, MySQL, Machine learning, "LLM APIs (Claude, Gemini)", RAG]
+    items: [pandas, "Data pipelines (medallion)", PostgreSQL, MySQL, Machine learning, "LLM APIs (Claude Haiku, Gemini)", LLM evaluation, "RAG (retrieval-augmented generation)", Prompt engineering]
   - name: Cloud and DevOps
     items: [Docker, GitHub Actions, AWS, Git, Linux]
   - name: Quality and process

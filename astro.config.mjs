@@ -11,6 +11,8 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://niladrisaha.vercel.app',
   output: 'static',
+  // The floating dev toolbar only shows in `npm run dev`; hidden so local previews match the live site.
+  devToolbar: { enabled: false },
   adapter: vercel(),
   integrations: [
     react(),
