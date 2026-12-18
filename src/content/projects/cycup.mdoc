@@ -5,20 +5,25 @@ summary: >-
   Project Course at Åbo Akademi.
 area: full-stack
 year: 2026
-role: Team member (your exact role to be added)
+role: Backend developer
 team: Team project
 context: Project Course 2025-2026, Åbo Akademi University
 stack:
-  - React
+  - Node.js
   - Express
+  - Prisma
   - PostgreSQL
-  - AWS
-  - Swagger
+  - Redis and BullMQ
+  - Socket.io
+  - Docker
+  - Swagger / OpenAPI
 award: 'Winner, Positive Social Impact, ICT Showroom 2026'
 featured: true
 order: 1
 cover: null
 links:
+  - label: Backend code
+    url: https://github.com/CycUpOfficial/crud-backend
   - label: GitHub organisation
     url: https://github.com/CycUpOfficial
 codeNote: ''
@@ -31,8 +36,10 @@ rent them out or sell them to other students.
 
 ## What we built
 
-A web platform with item listings, giving, renting and selling flows, a
-documented REST API (Swagger) and a PostgreSQL database, deployed on AWS.
+A web platform with item listings and giving, renting and selling flows. The
+backend is a Node.js and Express REST API with Prisma and PostgreSQL, Redis job
+queues for email, real-time updates over Socket.io and an OpenAPI (Swagger)
+description, packaged with Docker.
 
 ## Result
 
@@ -42,4 +49,6 @@ where the jury named it the winner of the **Positive Social Impact** category.
 
 ## My part
 
-*To be written: what you built yourself, the hardest problem and how you solved it.*
+I worked on the backend API. I built the dashboard API, ratings and the admin
+endpoints, saved searches, the notification system (including "mark all as
+read") and request throttling to protect the API from abuse.

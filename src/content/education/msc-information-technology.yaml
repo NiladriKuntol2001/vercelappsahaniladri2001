@@ -6,5 +6,7 @@ grade: GPA 4.33/5
 showGrade: true
 points:
   - 85 ECTS completed; only the thesis remains.
-  - Courses include Software Quality, Tools for Reliable Software Construction, Cloud Computing, Parallel Programming, Artificial Intelligence, Machine Learning, Data Science and Edge Computing for ML.
+  - 'Top grade (5/5) in Software Construction, Software Quality, Tools for Reliable Software Construction, Parallel Programming, Artificial Intelligence, Analytics for Industrial Internet and the Project Course (15 ECTS).'
+  - Other courses include Cloud Computing, Data Science, Machine Learning, Data-driven Computing Architectures, System Architecture of IoT, Research Methods and Edge Computing for ML.
+  - Finnish as a foreign language, level 1 (grade 3/5, Dec 2026).
 order: 1

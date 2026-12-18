@@ -5,7 +5,7 @@ summary: >-
   compared. I did the development.
 area: full-stack
 year: 2026
-role: Developer
+role: Developer of both versions
 team: Team of 3
 context: Software Construction course, Åbo Akademi University
 stack:
@@ -40,13 +40,16 @@ to work on next. An admin panel manages users and tasks.
 The team wrote a specification with 21 functional and 14 non-functional
 requirements. I then built the app twice from the same spec:
 
-- **Spec-driven:** design and code follow the written requirements step by step.
-- **AI-assisted:** the same requirements, built quickly with AI coding tools.
+- **AI-assisted version:** FastAPI, SQLAlchemy and PostgreSQL with JWT login,
+  bcrypt and Alembic migrations; React with TypeScript (Vite) and hand-made
+  charts on the frontend; a pytest suite; Docker Compose to run it all.
+- **Spec-driven version (SDD):** built with GitHub Spec-Kit, from constitution
+  and specification to plan, tasks and test-first code. Starlette, SQLite and
+  plain JavaScript, with 85 unit and API tests and a Playwright run-through of
+  66 checks at phone, tablet and desktop sizes in light and dark themes. Every
+  requirement is traced to its code and tests.
 
-Both versions use FastAPI, SQLAlchemy and PostgreSQL with JWT login and Alembic
-migrations on the backend, React with TypeScript on the frontend, pytest for
-tests, and Docker Compose and GitHub Actions for running and checking the code.
+## My part
 
-## What I learned
-
-*To be written: how the two versions differed in quality, tests and time.*
+This was a team project. I did the development of both versions: the backend,
+the frontend, the admin panel and the tests.
