@@ -2,8 +2,8 @@ degree: B.Sc. Computer Science and Engineering
 school: BRAC University
 place: Dhaka, Bangladesh
 years: 2019 – 2023
-grade: ''
-showGrade: false
+grade: CGPA 3.40/4
+showGrade: true
 points:
   - 'Thesis (grade 4/4): colorectal polyp detection with transfer-learning CNNs and ensembles (best F1 0.871).'
 order: 2
