@@ -7,7 +7,7 @@ intro: >-
   full-stack apps with FastAPI, React, TypeScript and PostgreSQL in Turku.
 availability: Open to summer 2027 internships in Finland
 openToWork: true
-photo: null
+photo: /images/profile/niladri-saha.jpg
 city: Turku, Finland
 email: sahaniladri2001@gmail.com
 github: https://github.com/NiladriKuntol2001
@@ -33,3 +33,12 @@ interests:
   - Football and racing games
   - Reading
   - Long walks
+gallery:
+  - image: /images/about/white-shirt.jpg
+    caption: Turku, 2025
+  - image: /images/about/lakeside-finland.jpg
+    caption: Autumn by a lake in Finland, October 2025
+  - image: /images/about/seaside-turku.jpg
+    caption: By the sea in Finland
+  - image: /images/about/turku-cathedral.jpg
+    caption: Turku Cathedral, my new hometown

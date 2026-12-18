@@ -6,15 +6,41 @@ university: Åbo Akademi University
 status: in-progress
 expected: Spring 2027
 summary: >-
-  Large language models can turn plain-English requirements into formal
-  specifications, but requirements are often ambiguous. I run requirements
-  from the Orchid benchmark through the Claude and Gemini APIs, verify the
-  Dafny specifications they generate, and analyse how ambiguity affects their
-  correctness and whether the models notice it.
+  Large language models can turn plain-English requirements into verified
+  code, but real requirements are often ambiguous. My thesis asks what happens
+  then. A model turns each of 164 programming tasks from the Orchid benchmark
+  into a Dafny program with a formal specification, once from the clean
+  requirement and once from each of four ambiguous rewrites (lexical,
+  syntactic, semantic and vague). The Dafny verifier checks every proof, and
+  the original tests check whether the verified program actually does the
+  right thing. This separates "the proof succeeds" from "the program is
+  correct".
 methods:
-  - Claude and Gemini APIs
-  - Dafny verification
-  - Orchid requirements benchmark
-  - Python analysis scripts
+  - Claude API (Claude Haiku 5.5), 3 samples per requirement
+  - Dafny 4.11 verifier with up to 3 repair rounds
+  - Orchid-HEval benchmark (164 tasks, 5 versions each)
+  - Test oracle compiled to C#
+  - Wilcoxon signed-rank test and bootstrap confidence intervals
+  - Python experiment pipeline
+findings:
+  - >-
+    Ambiguous requirements produce more Dafny programs that verify but are
+    wrong: 2.5 percentage points more than clean requirements (95% CI 0.9 to
+    4.4, p = 0.003), and three times the clean rate for vague requirements.
+  - >-
+    Almost every program verifies (98-99% in every version), so ambiguity does
+    not break the proofs. It changes which reading of the requirement gets
+    specified and proved.
+  - >-
+    Repair rounds raise correctness from about 71-75% to 92-96%, but they also
+    raise verified-but-wrong programs: repair helps the model prove its
+    reading, not correct it.
+  - >-
+    Asked directly, the model flags ambiguous requirements far more often than
+    clean ones, yet 28 of 35 verified-but-wrong programs came from
+    requirements it had flagged itself.
+findingsNote: >-
+  Preliminary results from 2,460 generated programs, December 2026. Not yet
+  reviewed or published.
 file: null
 link: null

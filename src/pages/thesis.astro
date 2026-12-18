@@ -17,6 +17,13 @@ const status: Record<string, string> = { planning: 'Planning', 'in-progress': 'I
         <ul class="flex flex-wrap gap-2">{t.methods.map((m) => <li class="rounded-full bg-slate-100 px-3 py-1 text-sm dark:bg-slate-800">{m}</li>)}</ul>
       </div>
     )}
+    {t.findings.length > 0 && (
+      <section class="flex flex-col gap-3 rounded-2xl border border-slate-200 p-6 dark:border-slate-800">
+        <h2 class="text-xl font-bold">Key findings so far</h2>
+        <ul class="list-disc space-y-2 pl-5 leading-relaxed">{t.findings.map((f) => <li>{f}</li>)}</ul>
+        {t.findingsNote && <p class="text-sm text-slate-600 dark:text-slate-400">{t.findingsNote}</p>}
+      </section>
+    )}
     <div class="flex flex-wrap gap-3">
       {t.file && <a href={t.file} target="_blank" rel="noopener" class="rounded-lg bg-accent px-5 py-3 font-semibold text-white no-underline dark:bg-blue-600">Read the thesis (PDF)</a>}
       {t.link && <a href={t.link} class="rounded-lg border border-slate-300 px-5 py-3 font-medium no-underline dark:border-slate-700">Published version</a>}

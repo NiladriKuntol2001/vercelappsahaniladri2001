@@ -27,7 +27,7 @@ const facts = [
       <p class="text-lg leading-relaxed text-slate-600 dark:text-slate-400">{p.summary}</p>
       {p.award && <p class="self-start rounded-full bg-amber-100 px-3 py-1.5 text-sm font-semibold text-amber-900 dark:bg-amber-900/40 dark:text-amber-200">Award: {p.award}</p>}
     </header>
-    {p.cover && <img src={p.cover} alt={`Screenshot of ${p.title}`} class="w-full rounded-2xl border border-slate-200 dark:border-slate-800" />}
+    {p.cover && <img src={p.cover} alt={`Screenshot of ${p.title}`} class="max-h-[480px] w-full rounded-2xl border border-slate-200 object-cover dark:border-slate-800" />}
     <dl class="grid gap-4 rounded-2xl border border-slate-200 p-5 [grid-template-columns:repeat(auto-fit,minmax(180px,1fr))] dark:border-slate-800">
       {facts.map(([k, v]) => (
         <div><dt class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">{k}</dt><dd class="mt-1">{v}</dd></div>
@@ -46,5 +46,15 @@ const facts = [
       </div>
     )}
     <div class="prose-content text-[17px]" set:html={html} />
+    {p.gallery.filter((g) => g.image).length > 0 && (
+      <section aria-label="Photos" class="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(220px,1fr))]">
+        {p.gallery.filter((g) => g.image).map((g) => (
+          <figure class="flex flex-col gap-2">
+            <img src={g.image!} alt={g.caption || p.title} loading="lazy" class="aspect-[3/4] w-full rounded-2xl object-cover" />
+            {g.caption && <figcaption class="text-sm text-slate-600 dark:text-slate-400">{g.caption}</figcaption>}
+          </figure>
+        ))}
+      </section>
+    )}
   </article>
 </Base>

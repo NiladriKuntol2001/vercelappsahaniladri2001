@@ -14,6 +14,17 @@ const testimonials = await getTestimonials();
       <p class="text-lg leading-relaxed">{profile.story}</p>
     </section>
 
+    {profile.gallery.filter((g) => g.image).length > 0 && (
+      <section aria-label="Photos" class="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(180px,1fr))]">
+        {profile.gallery.filter((g) => g.image).map((g) => (
+          <figure class="flex flex-col gap-2">
+            <img src={g.image!} alt={g.caption || `Photo of ${profile.name}`} loading="lazy" class="aspect-[3/4] w-full rounded-2xl object-cover" />
+            {g.caption && <figcaption class="text-sm text-slate-600 dark:text-slate-400">{g.caption}</figcaption>}
+          </figure>
+        ))}
+      </section>
+    )}
+
     <section class="grid gap-8 [grid-template-columns:repeat(auto-fit,minmax(260px,1fr))]">
       <div>
         <h2 class="mb-3 text-2xl font-bold">Languages</h2>
@@ -46,10 +57,13 @@ const testimonials = await getTestimonials();
         <h2 class="text-2xl font-bold">Hackathons, volunteering and clubs</h2>
         <ul class="flex flex-col gap-4">
           {activities.map(({ entry: a }) => (
-            <li class="border-b border-slate-200 pb-4 last:border-0 dark:border-slate-800">
-              <p class="text-sm text-slate-500 dark:text-slate-400">{a.date}</p>
-              <p class="font-semibold">{a.title}</p>
-              <p class="leading-relaxed text-slate-700 dark:text-slate-300">{a.text}</p>
+            <li class="flex flex-wrap gap-4 border-b border-slate-200 pb-4 last:border-0 dark:border-slate-800">
+              {a.image && <img src={a.image} alt={a.title} loading="lazy" class="h-28 w-24 shrink-0 rounded-xl object-cover" />}
+              <div class="min-w-0 flex-[1_1_240px]">
+                <p class="text-sm text-slate-500 dark:text-slate-400">{a.date}</p>
+                <p class="font-semibold">{a.title}</p>
+                <p class="leading-relaxed text-slate-700 dark:text-slate-300">{a.text}</p>
+              </div>
             </li>
           ))}
         </ul>

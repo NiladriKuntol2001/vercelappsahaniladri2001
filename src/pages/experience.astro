@@ -19,6 +19,7 @@ const when = (s: string, e: string) => (e && e !== s ? `${s} – ${e}` : s);
             <h2 class="text-xl font-semibold">{x.entry.role}</h2>
             <p class="text-slate-600 dark:text-slate-400">{x.entry.organisation}, {x.entry.place}</p>
             <ul class="mt-2 list-disc space-y-1 pl-5 leading-relaxed">{x.entry.points.map((pt) => <li>{pt}</li>)}</ul>
+            {x.entry.photo && <img src={x.entry.photo} alt={`${x.entry.role}, ${x.entry.organisation}`} loading="lazy" class="mt-3 h-40 w-32 rounded-xl object-cover" />}
           </li>
         ))}
       </ol>

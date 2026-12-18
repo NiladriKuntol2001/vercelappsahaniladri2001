@@ -50,6 +50,10 @@ export default config({
           { label: 'Spoken languages', itemLabel: (p) => `${p.fields.language.value} (${p.fields.level.value})` },
         ),
         interests: list('Interests'),
+        gallery: fields.array(
+          fields.object({ image: image('Photo', 'about'), caption: fields.text({ label: 'Caption' }) }),
+          { label: 'Photos', itemLabel: (p) => p.fields.caption.value || 'Photo' },
+        ),
       },
     }),
     skills: singleton({
@@ -96,6 +100,8 @@ export default config({
         expected: fields.text({ label: 'Expected completion', description: 'e.g. "Spring 2027"' }),
         summary: fields.text({ label: 'Abstract or summary', multiline: true }),
         methods: list('Methods and tools'),
+        findings: list('Key findings so far'),
+        findingsNote: fields.text({ label: 'Note under the findings', description: 'e.g. "Preliminary results, December 2026"' }),
         file: pdf('Thesis PDF (when public)', 'thesis'),
         link: fields.url({ label: 'Link to the published thesis' }),
       },
@@ -132,6 +138,10 @@ export default config({
         featured: show('Feature on the home page', false),
         order: fields.integer({ label: 'Order (lower comes first)', defaultValue: 10 }),
         cover: image('Cover image', 'projects'),
+        gallery: fields.array(
+          fields.object({ image: image('Photo', 'projects'), caption: fields.text({ label: 'Caption' }) }),
+          { label: 'Photos', itemLabel: (p) => p.fields.caption.value || 'Photo' },
+        ),
         links: fields.array(
           fields.object({ label: fields.text({ label: 'Link text' }), url: fields.url({ label: 'URL' }) }),
           { label: 'Links (code, demo, slides)', itemLabel: (p) => p.fields.label.value },
@@ -162,6 +172,7 @@ export default config({
           defaultValue: 'job',
         }),
         points: list('What you did'),
+        photo: image('Photo (optional)', 'experience'),
         order: fields.integer({ label: 'Order (lower comes first)', defaultValue: 10 }),
       },
     }),
@@ -241,6 +252,7 @@ export default config({
           defaultValue: 'volunteering',
         }),
         text: fields.text({ label: 'Text', multiline: true }),
+        image: image('Photo (optional)', 'activities'),
         order: fields.integer({ label: 'Order (lower comes first)', defaultValue: 10 }),
       },
     }),
