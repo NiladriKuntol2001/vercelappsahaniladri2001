@@ -1,0 +1,30 @@
+---
+key: smart-student-task-manager
+title: Smart Student Task Manager
+summary: Sama kirjallinen määrittely toteutettuna kahdella tavalla, määrittelylähtöisesti ja tekoälyavusteisesti,
+  ja tulokset vertailtuina. Tein kehitystyön.
+role: Molempien versioiden kehittäjä
+team: 3 hengen tiimi
+context: Software Construction -kurssi, Åbo Akademi
+award: ''
+codeNote: ''
+galleryCaptions:
+- Määrittelylähtöinen versio, opiskelijan näkymä
+- Määrittelylähtöinen versio, käyttäjähallinta tummassa teemassa (testidataa)
+- Tekoälyavusteinen versio, opiskelijan näkymä
+- Tekoälyavusteinen versio, ylläpidon näkymä
+---
+## Ongelma
+
+Opiskelijat jonglööraavat monen kurssin määräaikojen kanssa. Sovellus pisteyttää jokaisen tehtävän prioriteetin määräajan, vaikeuden ja arvioidun työmäärän perusteella ja suosittelee, mitä tehdä seuraavaksi. Ylläpitopaneelilla hallitaan käyttäjiä ja tehtäviä.
+
+## Miten se rakennettiin
+
+Tiimi kirjoitti määrittelyn, jossa on 21 toiminnallista ja 14 ei-toiminnallista vaatimusta. Sen jälkeen rakensin sovelluksen kahdesti samasta määrittelystä:
+
+- **Tekoälyavusteinen versio:** FastAPI, SQLAlchemy ja PostgreSQL, JWT-kirjautuminen, bcrypt ja Alembic-migraatiot; frontendissä React ja TypeScript (Vite) sekä itse tehdyt kaaviot; pytest-testit; kaikki ajetaan Docker Composella.
+- **Määrittelylähtöinen versio (SDD):** rakennettu GitHub Spec-Kitillä periaatteista ja määrittelystä suunnitelmaan, tehtäviin ja testit edellä kirjoitettuun koodiin. Starlette, SQLite ja puhdas JavaScript, 85 yksikkö- ja rajapintatestiä sekä Playwright-ajo, jossa 66 tarkistusta puhelimen, tabletin ja työpöydän kokoisilla näytöillä vaaleassa ja tummassa teemassa. Jokainen vaatimus on jäljitetty koodiin ja testeihin.
+
+## Oma osuuteni
+
+Kyseessä oli tiimiprojekti. Tein molempien versioiden kehitystyön: backendin, frontendin, ylläpitopaneelin ja testit.

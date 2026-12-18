@@ -1,0 +1,43 @@
+groups:
+- name: Ohjelmointikielet
+  items:
+  - Python
+  - TypeScript
+  - JavaScript
+  - SQL
+  - C++
+  - Dafny (formaali verifiointi)
+- name: Backend ja web
+  items:
+  - FastAPI
+  - Django
+  - Node.js / Express
+  - React
+  - REST APIs
+  - SQLAlchemy
+  - JWT-tunnistautuminen
+  - OpenAPI / Swagger
+- name: Data ja tekoäly
+  items:
+  - pandas
+  - Dataputket (medallion)
+  - PostgreSQL
+  - MySQL
+  - Koneoppiminen
+  - LLM-rajapinnat (Claude Haiku, Gemini, Gemma Hydrogen ja Carbon)
+  - LLM-mallien arviointi
+  - RAG (hakuavusteinen generointi)
+  - Kehotesuunnittelu
+- name: Pilvi ja DevOps
+  items:
+  - Docker
+  - GitHub Actions
+  - AWS
+  - Git
+  - Linux
+- name: Laatu ja prosessit
+  items:
+  - pytest
+  - Vaatimusmäärittely
+  - UML
+  - Agile / Scrum

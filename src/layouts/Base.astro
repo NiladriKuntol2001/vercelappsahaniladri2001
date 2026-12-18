@@ -4,31 +4,42 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { getSite } from '../lib/content';
+import { ui, otherLangPath, type Lang } from '../lib/i18n';
 
 interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  lang?: Lang;
 }
 
-const site = await getSite();
+const { lang = 'en' } = Astro.props;
+const site = await getSite(lang);
 const { profile } = site;
 const { title, description = profile.intro, noindex = false } = Astro.props;
+const t = ui[lang];
+const path = Astro.url.pathname;
+const enPath = lang === 'fi' ? otherLangPath(path) : path;
+const fiPath = lang === 'fi' ? path : otherLangPath(path);
 const fullTitle = title ? `${title} · ${profile.name}` : `${profile.name} · ${profile.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = profile.photo ? new URL(profile.photo, Astro.site).href : undefined;
 ---
 <!doctype html>
-<html lang="en">
+<html lang={t.htmlLang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {!noindex && <link rel="alternate" hreflang="en" href={new URL(enPath, Astro.site)} />}
+    {!noindex && <link rel="alternate" hreflang="fi" href={new URL(fiPath, Astro.site)} />}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={new URL(enPath, Astro.site)} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content={lang === 'fi' ? 'fi_FI' : 'en_GB'} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -41,8 +52,8 @@ const ogImage = profile.photo ? new URL(profile.photo, Astro.site).href : undefi
     </script>
   </head>
   <body class="min-h-screen bg-white text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100 flex flex-col">
-    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-slate-900">Skip to content</a>
-    <Header site={site} current={Astro.url.pathname} />
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-slate-900">{t.skip}</a>
+    <Header site={site} current={Astro.url.pathname} lang={lang} noAlt={noindex} />
     <main id="main" class="flex-1">
       <slot />
     </main>

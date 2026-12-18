@@ -14,6 +14,15 @@ const image = (label: string, directory: string) =>
 const list = (label: string) =>
   fields.array(fields.text({ label: 'Item' }), { label, itemLabel: (p) => p.value });
 
+
+/* Finnish translations. Each entry only holds the text; empty fields fall back
+ * to English. Give a translation the same file name as its English entry. */
+const fiKey = () =>
+  fields.slug({
+    name: { label: 'English entry', description: 'Type the English entry\'s file name (e.g. "cycup") so the translation matches it.' },
+  });
+const fiText = (label: string, multiline = false) => fields.text({ label, multiline });
+
 export default config({
   storage: import.meta.env.PROD
     ? { kind: 'github', repo: 'NiladriKuntol2001/vercelappsahaniladri2001' }
@@ -24,10 +33,53 @@ export default config({
       'About me': ['profile', 'skills', 'documents'],
       Work: ['projects', 'experience', 'education', 'thesis', 'publications'],
       More: ['awards', 'activities', 'testimonials', 'letters'],
+      Suomeksi: ['profileFi', 'skillsFi', 'thesisFi', 'projectsFi', 'experienceFi', 'educationFi', 'awardsFi', 'activitiesFi'],
     },
   },
 
   singletons: {
+
+    profileFi: singleton({
+      label: 'Profiili (suomeksi)',
+      path: 'src/content/fi/profile',
+      format: { data: 'yaml' },
+      schema: {
+        headline: fiText('Headline'),
+        tagline: fiText('Tagline'),
+        intro: fiText('Intro', true),
+        availability: fiText('Availability line'),
+        story: fiText('Story', true),
+        languages: fields.array(
+          fields.object({ language: fields.text({ label: 'Language' }), level: fields.text({ label: 'Level' }) }),
+          { label: 'Languages', itemLabel: (p) => p.fields.language.value },
+        ),
+        interests: list('Interests'),
+        galleryCaptions: list('Photo captions (same order as the English photos)'),
+      },
+    }),
+    skillsFi: singleton({
+      label: 'Osaaminen (suomeksi)',
+      path: 'src/content/fi/skills',
+      format: { data: 'yaml' },
+      schema: {
+        groups: fields.array(
+          fields.object({ name: fields.text({ label: 'Group name' }), items: list('Skills') }),
+          { label: 'Skill groups (leave empty to use English)', itemLabel: (p) => p.fields.name.value },
+        ),
+      },
+    }),
+    thesisFi: singleton({
+      label: 'Gradu (suomeksi)',
+      path: 'src/content/fi/thesis',
+      format: { data: 'yaml' },
+      schema: {
+        expected: fiText('Expected completion'),
+        summary: fiText('Summary', true),
+        methods: list('Methods'),
+        findings: fields.array(fields.text({ label: 'Finding', multiline: true }), { label: 'Findings', itemLabel: (p) => p.value }),
+        findingsNote: fiText('Findings note', true),
+      },
+    }),
     profile: singleton({
       label: 'Profile',
       path: 'src/content/profile',
@@ -292,6 +344,79 @@ export default config({
         role: fields.text({ label: 'Role applied for' }),
         file: pdf('Letter PDF (optional)', 'letters'),
         content: fields.markdoc({ label: 'Letter text' }),
+      },
+    }),
+
+    projectsFi: collection({
+      label: 'Projektit (suomeksi)',
+      slugField: 'key',
+      path: 'src/content/fi/projects/*',
+      format: { contentField: 'content' },
+      schema: {
+        key: fiKey(),
+        title: fiText('Title'),
+        summary: fiText('One-line summary', true),
+        role: fiText('Your role'),
+        team: fiText('Team'),
+        context: fiText('Context'),
+        award: fiText('Award'),
+        codeNote: fiText('Code note'),
+        galleryCaptions: list('Photo captions (same order as the English photos)'),
+        content: fields.markdoc({ label: 'Case study (leave empty to use English)' }),
+      },
+    }),
+    experienceFi: collection({
+      label: 'Työkokemus (suomeksi)',
+      slugField: 'key',
+      path: 'src/content/fi/experience/*',
+      format: { data: 'yaml' },
+      schema: {
+        key: fiKey(),
+        role: fiText('Role'),
+        place: fiText('Place'),
+        start: fiText('Start'),
+        end: fiText('End'),
+        highlight: fiText('One-line achievement'),
+        points: list('What you did'),
+      },
+    }),
+    educationFi: collection({
+      label: 'Koulutus (suomeksi)',
+      slugField: 'key',
+      path: 'src/content/fi/education/*',
+      format: { data: 'yaml' },
+      schema: {
+        key: fiKey(),
+        degree: fiText('Degree'),
+        place: fiText('Place'),
+        years: fiText('Years'),
+        grade: fiText('Grade'),
+        points: list('Details'),
+      },
+    }),
+    awardsFi: collection({
+      label: 'Palkinnot ja todistukset (suomeksi)',
+      slugField: 'key',
+      path: 'src/content/fi/awards/*',
+      format: { data: 'yaml' },
+      schema: {
+        key: fiKey(),
+        title: fiText('Title'),
+        issuer: fiText('Issuer'),
+        date: fiText('Date'),
+        note: fiText('Short note', true),
+      },
+    }),
+    activitiesFi: collection({
+      label: 'Aktiviteetit (suomeksi)',
+      slugField: 'key',
+      path: 'src/content/fi/activities/*',
+      format: { data: 'yaml' },
+      schema: {
+        key: fiKey(),
+        title: fiText('Title'),
+        date: fiText('Date'),
+        text: fiText('Text', true),
       },
     }),
   },

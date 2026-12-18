@@ -1,39 +1,41 @@
 ---
-import Base from '../../layouts/Base.astro';
-import { getProjects, renderMarkdoc, areaLabels } from '../../lib/content';
+import Base from '../../../layouts/Base.astro';
+import { getProjects, renderProjectBody } from '../../../lib/content';
+import { ui, href, getLang, langPaths } from '../../../lib/i18n';
 
 export async function getStaticPaths() {
   const projects = await getProjects();
-  return projects.map((p) => ({ params: { slug: p.slug }, props: { slug: p.slug } }));
+  return langPaths().flatMap(({ params }) => projects.map((p) => ({ params: { ...params, slug: p.slug } })));
 }
 
-const { slug } = Astro.props;
-const project = (await getProjects()).find((p) => p.slug === slug)!;
+const lang = getLang(Astro.params.lang);
+const t = ui[lang].projects;
+const project = (await getProjects(lang)).find((p) => p.slug === Astro.params.slug)!;
 const p = project.entry;
-const html = await renderMarkdoc(p.content);
+const html = await renderProjectBody(p);
 const facts = [
-  ['Role', p.role],
-  ['Team', p.team],
-  ['Context', p.context],
-  ['Year', p.year ? String(p.year) : ''],
+  [t.role, p.role],
+  [t.team, p.team],
+  [t.context, p.context],
+  [t.year, p.year ? String(p.year) : ''],
 ].filter(([, v]) => v);
 ---
-<Base title={p.title} description={p.summary}>
+<Base lang={lang} title={p.title} description={p.summary}>
   <article class="mx-auto flex max-w-4xl flex-col gap-8 px-6 py-14">
-    <a href="/projects/" class="text-sm font-medium text-accent hover:underline dark:text-blue-300">← All projects</a>
+    <a href={href(lang, '/projects/')} class="text-sm font-medium text-accent hover:underline dark:text-blue-300">{t.back}</a>
     <header class="flex flex-col gap-4">
-      <p class="text-sm font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">{areaLabels[p.area] ?? p.area}</p>
+      <p class="text-sm font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">{ui[lang].areas[p.area] ?? p.area}</p>
       <h1 class="text-4xl font-bold leading-tight tracking-tight">{p.title}</h1>
       <p class="text-lg leading-relaxed text-slate-600 dark:text-slate-400">{p.summary}</p>
-      {p.award && <p class="self-start rounded-full bg-amber-100 px-3 py-1.5 text-sm font-semibold text-amber-900 dark:bg-amber-900/40 dark:text-amber-200">Award: {p.award}</p>}
+      {p.award && <p class="self-start rounded-full bg-amber-100 px-3 py-1.5 text-sm font-semibold text-amber-900 dark:bg-amber-900/40 dark:text-amber-200">{t.award}: {p.award}</p>}
     </header>
-    {p.cover && <img src={p.cover} alt={`Screenshot of ${p.title}`} class="max-h-[480px] w-full rounded-2xl border border-slate-200 object-cover dark:border-slate-800" />}
+    {p.cover && <img src={p.cover} alt={`${t.screenshot} ${p.title}`} class="max-h-[480px] w-full rounded-2xl border border-slate-200 object-cover dark:border-slate-800" />}
     <dl class="grid gap-4 rounded-2xl border border-slate-200 p-5 [grid-template-columns:repeat(auto-fit,minmax(180px,1fr))] dark:border-slate-800">
       {facts.map(([k, v]) => (
         <div><dt class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">{k}</dt><dd class="mt-1">{v}</dd></div>
       ))}
       <div class="[grid-column:1/-1]">
-        <dt class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Tech stack</dt>
+        <dt class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">{t.stack}</dt>
         <dd class="mt-2 flex flex-wrap gap-2">{p.stack.map((s) => <span class="rounded-full bg-slate-100 px-3 py-1 text-sm dark:bg-slate-800">{s}</span>)}</dd>
       </div>
     </dl>
@@ -47,7 +49,7 @@ const facts = [
     )}
     <div class="prose-content text-[17px]" set:html={html} />
     {p.gallery.filter((g) => g.image).length > 0 && (
-      <section aria-label="Photos" class="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(220px,1fr))]">
+      <section aria-label={t.photos} class="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(220px,1fr))]">
         {p.gallery.filter((g) => g.image).map((g) => (
           <figure class="flex flex-col gap-2">
             <img src={g.image!} alt={g.caption || p.title} loading="lazy" class="aspect-[3/4] w-full rounded-2xl object-cover" />

@@ -1,0 +1,28 @@
+expected: Kevät 2027
+summary: 'Suuret kielimallit osaavat muuttaa luonnollisella kielellä kirjoitetut vaatimukset verifioiduksi
+  koodiksi, mutta todelliset vaatimukset ovat usein monitulkintaisia. Tutkielmani selvittää, mitä silloin
+  tapahtuu. Kielimalli muuttaa jokaisen Orchid-vertailuaineiston 164 ohjelmointitehtävästä Dafny-ohjelmaksi,
+  jolla on formaali spesifikaatio: kerran selkeästä vaatimuksesta ja kerran kustakin neljästä monitulkintaisesta
+  versiosta (leksikaalinen, syntaktinen, semanttinen ja epämääräinen). Dafny-verifioija tarkistaa jokaisen
+  todistuksen, ja alkuperäiset testit tarkistavat, tekeekö verifioitu ohjelma oikeasti oikean asian. Näin
+  "todistus onnistuu" erotetaan siitä, että "ohjelma on oikein".'
+methods:
+- Claude API (Claude Haiku 5.5), 3 näytettä vaatimusta kohden
+- Dafny 4.11 -verifioija, enintään 3 korjauskierrosta
+- Orchid-HEval-vertailuaineisto (164 tehtävää, kustakin 5 versiota)
+- C#:ksi käännetty testioraakkeli
+- Wilcoxonin merkittyjen sijalukujen testi ja bootstrap-luottamusvälit
+- Python-koeputki
+findings:
+- 'Monitulkintaiset vaatimukset tuottavat enemmän Dafny-ohjelmia, jotka verifioituvat mutta ovat virheellisiä:
+  2,5 prosenttiyksikköä enemmän kuin selkeät vaatimukset (95 %:n luottamusväli 0,9–4,4, p = 0,003), ja
+  epämääräisillä vaatimuksilla kolminkertaisesti selkeisiin verrattuna.'
+- Lähes kaikki ohjelmat verifioituvat (98–99 % jokaisessa versiossa), joten monitulkintaisuus ei riko
+  todistuksia. Se muuttaa sitä, mikä vaatimuksen tulkinta spesifioidaan ja todistetaan.
+- 'Korjauskierrokset nostavat oikeellisuuden noin 71–75 %:sta 92–96 %:iin, mutta ne lisäävät myös verifioituvia
+  mutta virheellisiä ohjelmia: korjaus auttaa mallia todistamaan oman tulkintansa, ei korjaamaan sitä.'
+- Suoraan kysyttäessä malli tunnistaa monitulkintaiset vaatimukset paljon useammin kuin selkeät, mutta
+  35 verifioituvasta mutta virheellisestä ohjelmasta 28 syntyi vaatimuksista, jotka malli oli itse merkinnyt
+  monitulkintaisiksi.
+findingsNote: Alustavia tuloksia 2 460 generoidusta ohjelmasta, joulukuu 2026. Tuloksia ei ole vielä vertaisarvioitu
+  eikä julkaistu.

@@ -1,16 +1,23 @@
 ---
-import Base from '../layouts/Base.astro';
-import { getExperience, getEducation } from '../lib/content';
+import Base from '../../layouts/Base.astro';
+import { getExperience, getEducation } from '../../lib/content';
+import { ui, getLang, langPaths } from '../../lib/i18n';
 
-const experience = await getExperience();
-const education = await getEducation();
-const kinds: Record<string, string> = { job: 'Work', teaching: 'Teaching', volunteer: 'Volunteer' };
+export function getStaticPaths() {
+  return langPaths();
+}
+const lang = getLang(Astro.params.lang);
+const t = ui[lang];
+
+const experience = await getExperience(lang);
+const education = await getEducation(lang);
+const kinds = t.experience.kinds;
 const when = (s: string, e: string) => (e && e !== s ? `${s} – ${e}` : s);
 ---
-<Base title="Experience and education" description="Work experience, teaching and education of Niladri Saha.">
+<Base lang={lang} title={t.experience.title} description={t.experience.description}>
   <div class="mx-auto flex max-w-4xl flex-col gap-12 px-6 py-14">
     <section class="flex flex-col gap-6">
-      <h1 class="text-4xl font-bold tracking-tight">Experience</h1>
+      <h1 class="text-4xl font-bold tracking-tight">{t.experience.heading}</h1>
       <ol class="flex flex-col gap-6 border-l-2 border-slate-200 pl-6 dark:border-slate-800">
         {experience.map((x) => (
           <li class="relative">
@@ -20,14 +27,14 @@ const when = (s: string, e: string) => (e && e !== s ? `${s} – ${e}` : s);
             <p class="text-slate-600 dark:text-slate-400">{x.entry.organisation}, {x.entry.place}</p>
             {x.entry.highlight && <p class="mt-2 font-semibold text-slate-800 dark:text-slate-200">{x.entry.highlight}</p>}
             <ul class="mt-2 list-disc space-y-1 pl-5 leading-relaxed">{x.entry.points.map((pt) => <li>{pt}</li>)}</ul>
-            {x.entry.certificate && <a href={x.entry.certificate} target="_blank" rel="noopener" class="mt-2 inline-block text-sm font-medium text-accent hover:underline dark:text-blue-300">View experience certificate</a>}
+            {x.entry.certificate && <a href={x.entry.certificate} target="_blank" rel="noopener" class="mt-2 inline-block text-sm font-medium text-accent hover:underline dark:text-blue-300">{t.experience.certificate}</a>}
             {x.entry.photo && <img src={x.entry.photo} alt={`${x.entry.role}, ${x.entry.organisation}`} loading="lazy" class="mt-3 h-40 w-32 rounded-xl object-cover" />}
           </li>
         ))}
       </ol>
     </section>
     <section class="flex flex-col gap-6">
-      <h2 class="text-3xl font-bold tracking-tight">Education</h2>
+      <h2 class="text-3xl font-bold tracking-tight">{t.experience.education}</h2>
       {education.map((ed) => (
         <div class="rounded-2xl border border-slate-200 p-6 dark:border-slate-800">
           <p class="text-sm text-slate-500 dark:text-slate-400">{ed.entry.years}</p>
