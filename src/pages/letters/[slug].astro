@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import { reader, renderMarkdoc } from '../../lib/content';
+
+// Unlisted: reachable only by direct link, kept out of menus, sitemap and search engines.
+export async function getStaticPaths() {
+  const letters = await reader.collections.letters.all();
+  return letters.map((l) => ({ params: { slug: l.slug }, props: { slug: l.slug } }));
+}
+const letter = (await reader.collections.letters.read(Astro.props.slug))!;
+const html = await renderMarkdoc(letter.content);
+---
+<Base title={`Cover letter for ${letter.company}`} noindex>
+  <article class="mx-auto flex max-w-3xl flex-col gap-6 px-6 py-14">
+    <p class="text-sm text-slate-500 dark:text-slate-400">Cover letter · {letter.company}{letter.role ? ` · ${letter.role}` : ''}</p>
+    <div class="prose-content text-[17px]" set:html={html} />
+    {letter.file && <a href={letter.file} target="_blank" rel="noopener" class="self-start rounded-lg bg-accent px-5 py-3 font-semibold text-white no-underline dark:bg-blue-600">Download as PDF</a>}
+  </article>
+</Base>

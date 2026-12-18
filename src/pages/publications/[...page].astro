@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import { reader } from '../../lib/content';
+
+// The page is only built once at least one publication exists.
+export async function getStaticPaths() {
+  const pubs = await reader.collections.publications.all();
+  return pubs.length > 0 ? [{ params: { page: undefined } }] : [];
+}
+
+const pubs = (await reader.collections.publications.all()).sort((a, b) => (b.entry.year ?? 0) - (a.entry.year ?? 0));
+const status: Record<string, string> = { published: 'Published', accepted: 'Accepted', 'under-review': 'Under review', preprint: 'Preprint' };
+---
+<Base title="Publications">
+  <div class="mx-auto flex max-w-4xl flex-col gap-8 px-6 py-14">
+    <h1 class="text-4xl font-bold tracking-tight">Publications</h1>
+    {pubs.map(({ entry: p }) => (
+      <article class="flex flex-col gap-2 border-b border-slate-200 pb-6 last:border-0 dark:border-slate-800">
+        <h2 class="text-xl font-semibold">{p.title}</h2>
+        <p class="text-slate-600 dark:text-slate-400">{p.authors} · {p.venue} · {p.year} · {status[p.status]}</p>
+        {p.abstract && <p class="leading-relaxed">{p.abstract}</p>}
+        <div class="flex gap-4">
+          {p.file && <a href={p.file} target="_blank" rel="noopener" class="font-medium text-accent hover:underline dark:text-blue-300">PDF</a>}
+          {p.link && <a href={p.link} class="font-medium text-accent hover:underline dark:text-blue-300">DOI / link</a>}
+        </div>
+      </article>
+    ))}
+  </div>
+</Base>

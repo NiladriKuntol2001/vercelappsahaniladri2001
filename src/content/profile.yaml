@@ -1,0 +1,35 @@
+name: Niladri Saha
+headline: Full-stack developer with a data side.
+tagline: Full-stack developer · data
+intro: >-
+  M.Sc. Computer Science student at Åbo Akademi University (GPA 4.33/5, only the
+  thesis left). Over a year of professional Python backend work, now building
+  full-stack apps with FastAPI, React, TypeScript and PostgreSQL in Turku.
+availability: Open to summer 2027 internships in Finland
+openToWork: true
+photo: null
+city: Turku, Finland
+email: sahaniladri2001@gmail.com
+github: https://github.com/NiladriKuntol2001
+linkedin: https://www.linkedin.com/in/niladrisaha2001/
+story: >-
+  I grew up in Dhaka, studied Computer Science and Engineering at BRAC
+  University, and spent over a year as a backend developer at Eon Systems,
+  building REST APIs and admin systems that real businesses used every day. In
+  2025 I moved to Turku for my master's at Åbo Akademi University. Here I build
+  full-stack projects, teach as a Teaching Assistant in the Software Quality
+  course, and research how ambiguous requirements affect code written by large
+  language models. I like turning a written specification into software that
+  is tested and does what it says.
+languages:
+  - language: Bengali
+    level: Native
+  - language: English
+    level: Professional working proficiency (IELTS 6.5)
+  - language: Finnish
+    level: Beginner, studying at Åbo Akademi
+interests:
+  - Travelling
+  - Football and racing games
+  - Reading
+  - Long walks

@@ -1,0 +1,27 @@
+@import 'tailwindcss';
+
+/* Dark mode follows the .dark class on <html>, set by the theme switch. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Inter Variable', Inter, ui-sans-serif, system-ui, sans-serif;
+  --color-accent: #1d4ed8;
+  --color-accent-strong: #1e3a8a;
+  --color-accent-soft: #dbeafe;
+}
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Case-study text written in the admin. */
+.prose-content h2 { font-size: 1.5rem; font-weight: 700; margin: 2rem 0 0.75rem; }
+.prose-content h3 { font-size: 1.2rem; font-weight: 600; margin: 1.5rem 0 0.5rem; }
+.prose-content p { margin: 0 0 1rem; line-height: 1.7; }
+.prose-content ul, .prose-content ol { margin: 0 0 1rem 1.25rem; line-height: 1.7; }
+.prose-content ul { list-style: disc; }
+.prose-content ol { list-style: decimal; }
+.prose-content a { color: var(--color-accent); text-decoration: underline; }
+.dark .prose-content a { color: #93c5fd; }
+.prose-content strong { font-weight: 600; }
+.prose-content code { font-size: 0.9em; padding: 0.1em 0.35em; border-radius: 4px; background: #f1f5f9; }
+.dark .prose-content code { background: #1e293b; }

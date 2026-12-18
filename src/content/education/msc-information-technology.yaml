@@ -1,0 +1,10 @@
+degree: M.Sc. Information Technology (Computer Science)
+school: Åbo Akademi University
+place: Turku, Finland
+years: Sep 2025 – spring 2027
+grade: GPA 4.33/5
+showGrade: true
+points:
+  - 85 ECTS completed; only the thesis remains.
+  - Courses include Software Quality, Tools for Reliable Software Construction, Cloud Computing, Parallel Programming, Artificial Intelligence, Machine Learning, Data Science and Edge Computing for ML.
+order: 1

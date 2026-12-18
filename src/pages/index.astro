@@ -1,0 +1,103 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getSite, getProjects, getExperience, getAwards, reader } from '../lib/content';
+
+const { profile } = await getSite();
+const projects = (await getProjects()).filter((p) => p.entry.featured).slice(0, 3);
+const experience = (await getExperience()).filter((e) => e.entry.kind !== 'volunteer').slice(0, 3);
+const awards = (await getAwards()).filter((a) => a.entry.highlight);
+const thesis = await reader.singletons.thesis.read();
+const skills = await reader.singletons.skills.read();
+---
+<Base>
+  <section class="mx-auto flex max-w-6xl flex-wrap items-center gap-12 px-6 pb-14 pt-16 sm:pt-20">
+    <div class="flex min-w-0 flex-[999_1_520px] flex-col gap-5">
+      {profile.openToWork && profile.availability && (
+        <p class="text-sm font-semibold uppercase tracking-[0.08em] text-accent dark:text-blue-300">{profile.availability}</p>
+      )}
+      <h1 class="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">{profile.headline}</h1>
+      <p class="max-w-2xl text-lg leading-relaxed text-slate-600 dark:text-slate-400">{profile.intro}</p>
+      <div class="flex flex-wrap gap-3 pt-2">
+        <a href="/projects/" class="rounded-lg bg-accent px-5 py-3.5 font-semibold text-white no-underline hover:bg-accent-strong dark:bg-blue-600 dark:hover:bg-blue-500">See my projects</a>
+        {profile.github && <a href={profile.github} class="rounded-lg border border-slate-300 px-5 py-3.5 font-medium no-underline hover:border-slate-400 dark:border-slate-700 dark:hover:border-slate-500">GitHub</a>}
+        {profile.linkedin && <a href={profile.linkedin} class="rounded-lg border border-slate-300 px-5 py-3.5 font-medium no-underline hover:border-slate-400 dark:border-slate-700 dark:hover:border-slate-500">LinkedIn</a>}
+      </div>
+    </div>
+    <div class="w-full max-w-[220px] flex-[1_1_220px] sm:max-w-[340px]">
+      {profile.photo ? (
+        <img src={profile.photo} alt={`Photo of ${profile.name}`} class="aspect-square w-full rounded-3xl object-cover" />
+      ) : (
+        <div class="grid aspect-square w-full place-items-center rounded-3xl bg-accent-soft text-6xl font-bold text-accent dark:bg-slate-800 dark:text-blue-300" aria-hidden="true">NS</div>
+      )}
+    </div>
+  </section>
+
+  <section class="border-y border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900/40">
+    <div class="mx-auto flex max-w-6xl flex-col gap-7 px-6 py-14">
+      <div class="flex flex-wrap items-baseline justify-between gap-3">
+        <h2 class="text-3xl font-bold">Featured projects</h2>
+        <a href="/projects/" class="font-medium text-accent hover:underline dark:text-blue-300">All projects</a>
+      </div>
+      <div class="grid gap-5 [grid-template-columns:repeat(auto-fit,minmax(280px,1fr))]">
+        {projects.map((p) => <ProjectCard slug={p.slug} project={p.entry} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto flex max-w-6xl flex-wrap gap-10 px-6 py-14">
+    {thesis && (
+      <div class="flex min-w-0 flex-[1_1_420px] flex-col gap-3">
+        <h2 class="text-2xl font-bold">Master's thesis</h2>
+        <p class="text-lg font-medium leading-snug">{thesis.title}</p>
+        <p class="leading-relaxed text-slate-600 dark:text-slate-400">Supervised by {thesis.supervisor}. {thesis.expected}.</p>
+        <a href="/thesis/" class="font-medium text-accent hover:underline dark:text-blue-300">Read about the research</a>
+      </div>
+    )}
+    <div class="flex min-w-0 flex-[1_1_420px] flex-col gap-4">
+      <h2 class="text-2xl font-bold">Experience</h2>
+      {experience.map((e) => (
+        <div class="border-b border-slate-200 pb-3.5 last:border-0 dark:border-slate-800">
+          <p class="font-semibold">{e.entry.role}</p>
+          <p class="text-sm text-slate-600 dark:text-slate-400">{e.entry.organisation} · {e.entry.start}{e.entry.end && e.entry.end !== e.entry.start ? ` – ${e.entry.end}` : ''}</p>
+        </div>
+      ))}
+      <a href="/experience/" class="font-medium text-accent hover:underline dark:text-blue-300">Full experience and education</a>
+    </div>
+  </section>
+
+  {(skills?.groups.length ?? 0) > 0 && (
+    <section class="border-t border-slate-200 dark:border-slate-800">
+      <div class="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-14">
+        <h2 class="text-2xl font-bold">Skills</h2>
+        <div class="grid gap-6 [grid-template-columns:repeat(auto-fit,minmax(220px,1fr))]">
+          {skills!.groups.map((g) => (
+            <div>
+              <h3 class="mb-2 text-sm font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">{g.name}</h3>
+              <ul class="flex flex-wrap gap-2">
+                {g.items.map((s) => <li class="rounded-full bg-slate-100 px-3 py-1 text-sm text-slate-700 dark:bg-slate-800 dark:text-slate-200">{s}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {awards.length > 0 && (
+    <section class="border-t border-slate-200 dark:border-slate-800">
+      <div class="mx-auto flex max-w-6xl flex-col gap-5 px-6 py-12">
+        <h2 class="text-2xl font-bold">Awards and recognition</h2>
+        <ul class="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(280px,1fr))]">
+          {awards.map((a) => (
+            <li class="rounded-2xl border border-slate-200 p-5 dark:border-slate-800">
+              <p class="font-semibold">{a.entry.title}</p>
+              <p class="text-sm text-slate-600 dark:text-slate-400">{a.entry.issuer} · {a.entry.date}</p>
+              {a.entry.file && <a href={a.entry.file} target="_blank" rel="noopener" class="mt-2 inline-block text-sm font-medium text-accent hover:underline dark:text-blue-300">View certificate</a>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+</Base>

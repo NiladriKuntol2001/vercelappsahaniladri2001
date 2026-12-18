@@ -1,0 +1,20 @@
+title: >-
+  Ambiguity in Natural-Language Requirements and Its Impact on LLM-Generated
+  Dafny Specifications
+supervisor: Assoc. Prof. Luigia Petre
+university: Åbo Akademi University
+status: in-progress
+expected: Spring 2027
+summary: >-
+  Large language models can turn plain-English requirements into formal
+  specifications, but requirements are often ambiguous. I run requirements
+  from the Orchid benchmark through the Claude and Gemini APIs, verify the
+  Dafny specifications they generate, and analyse how ambiguity affects their
+  correctness and whether the models notice it.
+methods:
+  - Claude and Gemini APIs
+  - Dafny verification
+  - Orchid requirements benchmark
+  - Python analysis scripts
+file: null
+link: null

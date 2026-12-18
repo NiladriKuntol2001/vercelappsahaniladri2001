@@ -1,0 +1,38 @@
+---
+import { areaLabels } from '../lib/content';
+
+interface Props {
+  slug: string;
+  project: {
+    title: string;
+    summary: string;
+    area: string;
+    year: number | null;
+    stack: readonly string[];
+    award: string;
+    cover: string | null;
+  };
+}
+const { slug, project } = Astro.props;
+---
+<article class="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:border-slate-300 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700" data-area={project.area}>
+  {project.cover ? (
+    <img src={project.cover} alt="" class="aspect-video w-full object-cover" loading="lazy" />
+  ) : (
+    <div class="grid aspect-video w-full place-items-center bg-accent-soft text-sm text-accent-strong dark:bg-slate-800 dark:text-slate-300" aria-hidden="true">
+      <span class="px-6 text-center text-lg font-semibold">{project.title}</span>
+    </div>
+  )}
+  <div class="flex flex-1 flex-col gap-2.5 p-5">
+    {project.award ? (
+      <p class="text-xs font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-400">Award: {project.award}</p>
+    ) : (
+      <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">{areaLabels[project.area] ?? project.area}{project.year ? ` · ${project.year}` : ''}</p>
+    )}
+    <h3 class="text-xl font-semibold">
+      <a href={`/projects/${slug}/`} class="no-underline after:absolute after:inset-0 group-hover:text-accent dark:group-hover:text-blue-300">{project.title}</a>
+    </h3>
+    <p class="text-[15px] leading-relaxed text-slate-600 dark:text-slate-400">{project.summary}</p>
+    <p class="mt-auto pt-1 text-[13px] text-slate-700 dark:text-slate-300">{project.stack.slice(0, 4).join(' · ')}</p>
+  </div>
+</article>

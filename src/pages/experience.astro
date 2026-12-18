@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import { getExperience, getEducation } from '../lib/content';
+
+const experience = await getExperience();
+const education = await getEducation();
+const kinds: Record<string, string> = { job: 'Work', teaching: 'Teaching', volunteer: 'Volunteer' };
+const when = (s: string, e: string) => (e && e !== s ? `${s} – ${e}` : s);
+---
+<Base title="Experience and education" description="Work experience, teaching and education of Niladri Saha.">
+  <div class="mx-auto flex max-w-4xl flex-col gap-12 px-6 py-14">
+    <section class="flex flex-col gap-6">
+      <h1 class="text-4xl font-bold tracking-tight">Experience</h1>
+      <ol class="flex flex-col gap-6 border-l-2 border-slate-200 pl-6 dark:border-slate-800">
+        {experience.map((x) => (
+          <li class="relative">
+            <span class="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full bg-accent ring-4 ring-white dark:bg-blue-500 dark:ring-slate-950" aria-hidden="true"></span>
+            <p class="text-sm text-slate-500 dark:text-slate-400">{when(x.entry.start, x.entry.end)} · {kinds[x.entry.kind]}</p>
+            <h2 class="text-xl font-semibold">{x.entry.role}</h2>
+            <p class="text-slate-600 dark:text-slate-400">{x.entry.organisation}, {x.entry.place}</p>
+            <ul class="mt-2 list-disc space-y-1 pl-5 leading-relaxed">{x.entry.points.map((pt) => <li>{pt}</li>)}</ul>
+          </li>
+        ))}
+      </ol>
+    </section>
+    <section class="flex flex-col gap-6">
+      <h2 class="text-3xl font-bold tracking-tight">Education</h2>
+      {education.map((ed) => (
+        <div class="rounded-2xl border border-slate-200 p-6 dark:border-slate-800">
+          <p class="text-sm text-slate-500 dark:text-slate-400">{ed.entry.years}</p>
+          <h3 class="text-xl font-semibold">{ed.entry.degree}</h3>
+          <p class="text-slate-600 dark:text-slate-400">{ed.entry.school}, {ed.entry.place}{ed.entry.showGrade && ed.entry.grade ? ` · ${ed.entry.grade}` : ''}</p>
+          <ul class="mt-2 list-disc space-y-1 pl-5 leading-relaxed">{ed.entry.points.map((pt) => <li>{pt}</li>)}</ul>
+        </div>
+      ))}
+    </section>
+  </div>
+</Base>

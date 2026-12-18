@@ -1,0 +1,9 @@
+degree: B.Sc. Computer Science and Engineering
+school: BRAC University
+place: Dhaka, Bangladesh
+years: 2019 – 2023
+grade: ''
+showGrade: false
+points:
+  - 'Thesis (grade 4/4): colorectal polyp classification with deep CNN ensembles and explainable AI.'
+order: 2
