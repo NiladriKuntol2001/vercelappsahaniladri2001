@@ -1,4 +1,4 @@
-# niladrisaha
+# vercelappsahaniladri2001
 
 Personal portfolio website of **Niladri Saha**: full-stack developer and M.Sc. Computer Science student at Åbo Akademi University, Turku.
 
@@ -36,7 +36,7 @@ Locally the admin saves straight to the files on disk.
 
 ## Deploy (one-time setup)
 
-1. Import this repository in [Vercel](https://vercel.com/new). Framework preset: Astro. Project name `niladrisaha` gives the address `niladrisaha.vercel.app`.
+1. Import this repository in [Vercel](https://vercel.com/new). Framework preset: Astro. Name the Vercel project `niladrisaha` to get the address `niladrisaha.vercel.app` (if you pick another name, update `site` in `astro.config.mjs` and the sitemap line in `public/robots.txt`).
 2. Open `https://niladrisaha.vercel.app/keystatic` and follow Keystatic's "Create GitHub App" steps. It creates a GitHub App for this repository and shows the four environment variables listed in `.env.example`.
 3. Add those variables in Vercel → Project → Settings → Environment Variables, then redeploy.
 

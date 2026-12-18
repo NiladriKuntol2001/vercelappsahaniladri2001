@@ -16,7 +16,7 @@ const list = (label: string) =>
 
 export default config({
   storage: import.meta.env.PROD
-    ? { kind: 'github', repo: 'NiladriKuntol2001/niladrisaha' }
+    ? { kind: 'github', repo: 'NiladriKuntol2001/vercelappsahaniladri2001' }
     : { kind: 'local' },
   ui: {
     brand: { name: 'Niladri Saha · admin' },
