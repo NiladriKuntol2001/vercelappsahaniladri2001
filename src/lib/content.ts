@@ -111,3 +111,8 @@ export async function renderProjectBody(entry: { content: () => Promise<{ node: 
   }
   return renderMarkdoc(entry.content);
 }
+
+/** Kept for older templates; new code uses ui[lang].areas from i18n. */
+export const areaLabels: Record<string, string> = {
+  'full-stack': 'Full-stack', backend: 'Backend', data: 'Data', ml: 'Machine learning', research: 'Research',
+};

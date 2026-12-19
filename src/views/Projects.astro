@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getProjects } from '../lib/content';
+import { ui, type Lang } from '../lib/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+
+const projects = await getProjects(lang);
+const areas = [...new Set(projects.map((p) => p.entry.area))];
+---
+<Base lang={lang} title={t.projects.title} description={t.projects.description}>
+  <div class="mx-auto flex max-w-6xl flex-col gap-8 px-6 py-14">
+    <div class="flex flex-col gap-3">
+      <h1 class="text-4xl font-bold tracking-tight">{t.projects.title}</h1>
+      <p class="max-w-2xl text-lg text-slate-600 dark:text-slate-400">{t.projects.intro}</p>
+    </div>
+    <div class="flex flex-wrap gap-2" role="group" aria-label={t.projects.filter}>
+      <button type="button" data-filter="all" aria-pressed="true" class="filter rounded-full border border-slate-300 px-4 py-2 text-sm aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-white dark:border-slate-700 dark:aria-pressed:border-blue-600 dark:aria-pressed:bg-blue-600">{t.projects.all}</button>
+      {areas.map((a) => (
+        <button type="button" data-filter={a} aria-pressed="false" class="filter rounded-full border border-slate-300 px-4 py-2 text-sm aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-white dark:border-slate-700 dark:aria-pressed:border-blue-600 dark:aria-pressed:bg-blue-600">{t.areas[a] ?? a}</button>
+      ))}
+    </div>
+    <div id="project-grid" class="grid gap-5 [grid-template-columns:repeat(auto-fill,minmax(280px,1fr))]">
+      {projects.map((p) => <ProjectCard slug={p.slug} project={p.entry} lang={lang} />)}
+    </div>
+  </div>
+</Base>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('button.filter');
+  const cards = document.querySelectorAll<HTMLElement>('#project-grid > article');
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      const f = b.dataset.filter;
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      cards.forEach((c) => (c.hidden = f !== 'all' && c.dataset.area !== f));
+    }),
+  );
+</script>
