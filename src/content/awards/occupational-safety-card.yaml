@@ -3,7 +3,7 @@ kind: certificate
 issuer: Centre for Occupational Safety, Finland
 date: Valid until Mar 2031
 note: Workplace safety training for shared work sites.
-file: null
+file: /files/certificates/Occupational_Safety_Card.jpg
 highlight: false
 order: 21
 isPublic: true

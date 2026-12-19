@@ -44,3 +44,20 @@ findingsNote: >-
   reviewed or published.
 file: null
 link: null
+bachelorTitle: Colorectal Polyp Detection from Local Features Leveraging Deep CNN
+bachelorDetails: B.Sc. thesis, BRAC University, Summer 2023 · Supervisor Rafeed Rahman, co-supervisor Dibyo Fabian Dofadar · Grade 4/4
+bachelorSummary: >-
+  Colorectal polyps can turn into cancer, and spotting them during colonoscopy
+  depends a lot on the doctor's attention. In a team of four, we tested which
+  deep learning approach detects polyps most reliably. We trained five
+  transfer-learning CNNs (Inception V3, ResNet-152, ResNet-50, MobileNet-V2 and
+  Res2Net) and a Swin Transformer on the Kvasir dataset of 7,992 endoscopy
+  images in 8 classes, then combined the CNNs in 26 combinations using
+  stacking, blending and weighted-average ensembles.
+bachelorResults:
+  - 'Best single model: ResNet-152, F1 score 0.819.'
+  - 'Best overall: stacking ensemble of MobileNet-V2, Res2Net and Inception V3, F1 score 0.871.'
+  - All three ensemble methods beat every single model and the Swin Transformer (F1 0.768).
+bachelorPhoto: /images/projects/bsc-thesis-team-defence.jpg
+bachelorPhotoCaption: Our thesis team right after the defence, BRAC University, 2023
+bachelorProject: colorectal-polyp-classification

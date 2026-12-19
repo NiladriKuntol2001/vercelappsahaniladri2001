@@ -28,7 +28,7 @@ export const ui = {
       featured: 'Featured projects', allProjects: 'All projects', thesis: "Master's thesis",
       supervised: 'Supervised by', readResearch: 'Read about the research', experience: 'Experience',
       fullExperience: 'Full experience and education', skills: 'Skills', topSkills: 'Top skills',
-      awards: 'Awards and recognition', viewCertificate: 'View certificate', photoOf: 'Photo of',
+      awards: 'Awards and recognition', viewCertificate: 'View certificate', photoOf: 'Photo of', seeAll: 'See all awards and certificates',
     },
     projects: {
       title: 'Projects', description: 'Software, data and research projects by Niladri Saha.',
@@ -45,6 +45,7 @@ export const ui = {
     thesis: {
       title: "Master's thesis", label: "Master's thesis", supervisor: 'Supervisor', methods: 'Methods and tools',
       findings: 'Key findings so far', pdf: 'Read the thesis (PDF)', published: 'Published version',
+      bachelor: "Bachelor's thesis", results: 'Key results', caseStudy: 'Read the full case study',
       status: { planning: 'Planning', 'in-progress': 'In progress', submitted: 'Submitted', approved: 'Approved' } as Record<string, string>,
     },
     about: {
@@ -67,7 +68,7 @@ export const ui = {
       featured: 'Valitut projektit', allProjects: 'Kaikki projektit', thesis: 'Pro gradu -tutkielma',
       supervised: 'Ohjaaja:', readResearch: 'Lue tutkimuksesta', experience: 'Työkokemus',
       fullExperience: 'Koko työkokemus ja koulutus', skills: 'Osaaminen', topSkills: 'Vahvimmat taidot',
-      awards: 'Palkinnot ja tunnustukset', viewCertificate: 'Näytä todistus', photoOf: 'Kuva:',
+      awards: 'Palkinnot ja tunnustukset', viewCertificate: 'Näytä todistus', photoOf: 'Kuva:', seeAll: 'Kaikki palkinnot ja todistukset',
     },
     projects: {
       title: 'Projektit', description: 'Niladri Sahan ohjelmisto-, data- ja tutkimusprojektit.',
@@ -84,6 +85,7 @@ export const ui = {
     thesis: {
       title: 'Pro gradu -tutkielma', label: 'Pro gradu -tutkielma', supervisor: 'Ohjaaja', methods: 'Menetelmät ja työkalut',
       findings: 'Keskeiset alustavat tulokset', pdf: 'Lue tutkielma (PDF)', published: 'Julkaistu versio',
+      bachelor: 'Kandidaatintutkielma', results: 'Keskeiset tulokset', caseStudy: 'Lue koko projektikuvaus',
       status: { planning: 'Suunnitteilla', 'in-progress': 'Työn alla', submitted: 'Jätetty', approved: 'Hyväksytty' } as Record<string, string>,
     },
     about: {

@@ -26,3 +26,19 @@ findings:
   monitulkintaisiksi.
 findingsNote: Alustavia tuloksia 2 460 generoidusta ohjelmasta, joulukuu 2026. Tuloksia ei ole vielä vertaisarvioitu
   eikä julkaistu.
+bachelorTitle: ''
+bachelorDetails: Kandidaatintutkielma, BRAC-yliopisto, kesä 2023 · Ohjaaja Rafeed Rahman, toinen ohjaaja Dibyo Fabian Dofadar · Arvosana 4/4
+bachelorSummary: >-
+  Paksusuolen polyypit voivat kehittyä syöväksi, ja niiden havaitseminen
+  kolonoskopiassa riippuu paljon lääkärin tarkkaavaisuudesta. Neljän hengen
+  tiimissä testasimme, mikä syväoppimismenetelmä tunnistaa polyypit
+  luotettavimmin. Koulutimme viisi siirto-oppimisen CNN-mallia (Inception V3,
+  ResNet-152, ResNet-50, MobileNet-V2 ja Res2Net) sekä Swin Transformerin
+  Kvasir-aineistolla (7 992 endoskopiakuvaa, 8 luokkaa) ja yhdistimme
+  CNN-malleja 26 yhdistelmäksi stacking-, blending- ja painotetun keskiarvon
+  menetelmillä.
+bachelorResults:
+  - 'Paras yksittäinen malli: ResNet-152, F1-arvo 0,819.'
+  - 'Paras kokonaisuus: MobileNet-V2:n, Res2Netin ja Inception V3:n stacking-yhdistelmä, F1-arvo 0,871.'
+  - Kaikki kolme yhdistelmämenetelmää olivat parempia kuin yksikään yksittäinen malli tai Swin Transformer (F1 0,768).
+bachelorPhotoCaption: Tutkielmatiimimme heti puolustuksen jälkeen, BRAC-yliopisto, 2023

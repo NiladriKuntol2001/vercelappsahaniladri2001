@@ -13,7 +13,7 @@ const t = ui[lang];
 const { profile } = await getSite(lang);
 const projects = (await getProjects(lang)).filter((p) => p.entry.featured).slice(0, 3);
 const experience = (await getExperience(lang)).filter((e) => e.entry.kind !== 'volunteer').slice(0, 3);
-const awards = (await getAwards(lang)).filter((a) => a.entry.highlight && a.entry.kind === 'award');
+const awards = (await getAwards(lang)).filter((a) => a.entry.highlight);
 const thesis = await getThesis(lang);
 const skills = await getSkills(lang);
 ---
@@ -101,7 +101,10 @@ const skills = await getSkills(lang);
   {awards.length > 0 && (
     <section class="border-t border-slate-200 dark:border-slate-800">
       <div class="mx-auto flex max-w-6xl flex-col gap-5 px-6 py-12">
-        <h2 class="text-2xl font-bold">{t.home.awards}</h2>
+        <div class="flex flex-wrap items-baseline justify-between gap-3">
+          <h2 class="text-2xl font-bold">{t.home.awards}</h2>
+          <a href={href(lang, '/about/#awards')} class="font-medium text-accent hover:underline dark:text-blue-300">{t.home.seeAll}</a>
+        </div>
         <ul class="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(280px,1fr))]">
           {awards.map((a) => (
             <li class="rounded-2xl border border-slate-200 p-5 dark:border-slate-800">

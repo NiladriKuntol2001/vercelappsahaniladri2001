@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getThesis } from '../../lib/content';
-import { ui, getLang, langPaths } from '../../lib/i18n';
+import { ui, href, getLang, langPaths } from '../../lib/i18n';
 
 export function getStaticPaths() {
   return langPaths();
@@ -35,4 +35,27 @@ const status = l.status;
       {t.link && <a href={t.link} class="rounded-lg border border-slate-300 px-5 py-3 font-medium no-underline dark:border-slate-700">{l.published}</a>}
     </div>
   </article>
+  {t.bachelorTitle && (
+    <section class="border-t border-slate-200 dark:border-slate-800">
+      <div class="mx-auto flex max-w-4xl flex-col gap-5 px-6 py-14">
+        <p class="text-sm font-semibold uppercase tracking-wide text-accent dark:text-blue-300">{l.bachelor}</p>
+        <h2 class="text-2xl font-bold leading-tight tracking-tight sm:text-3xl">{t.bachelorTitle}</h2>
+        {t.bachelorDetails && <p class="text-slate-600 dark:text-slate-400">{t.bachelorDetails}</p>}
+        {t.bachelorSummary && <p class="text-lg leading-relaxed">{t.bachelorSummary}</p>}
+        {t.bachelorResults.length > 0 && (
+          <div class="rounded-2xl border border-slate-200 p-6 dark:border-slate-800">
+            <h3 class="mb-2 text-xl font-bold">{l.results}</h3>
+            <ul class="list-disc space-y-2 pl-5 leading-relaxed">{t.bachelorResults.map((r) => <li>{r}</li>)}</ul>
+          </div>
+        )}
+        {t.bachelorPhoto && (
+          <figure class="flex flex-col gap-2">
+            <img src={t.bachelorPhoto} alt={t.bachelorPhotoCaption || t.bachelorTitle} loading="lazy" class="w-full rounded-2xl object-cover" />
+            {t.bachelorPhotoCaption && <figcaption class="text-sm text-slate-600 dark:text-slate-400">{t.bachelorPhotoCaption}</figcaption>}
+          </figure>
+        )}
+        {t.bachelorProject && <a href={href(lang, `/projects/${t.bachelorProject}/`)} class="self-start font-medium text-accent hover:underline dark:text-blue-300">{l.caseStudy}</a>}
+      </div>
+    </section>
+  )}
 </Base>

@@ -44,10 +44,10 @@ const testimonials = await getTestimonials();
     </section>
 
     {[
-      { title: t.about.awards, items: awards.filter((x) => x.entry.kind === 'award') },
-      { title: t.about.certificates, items: awards.filter((x) => x.entry.kind === 'certificate') },
+      { id: 'awards', title: t.about.awards, items: awards.filter((x) => x.entry.kind === 'award') },
+      { id: 'certificates', title: t.about.certificates, items: awards.filter((x) => x.entry.kind === 'certificate') },
     ].filter((g) => g.items.length > 0).map((g) => (
-      <section class="flex flex-col gap-4">
+      <section id={g.id} class="flex scroll-mt-24 flex-col gap-4">
         <h2 class="text-2xl font-bold">{g.title}</h2>
         <ul class="flex flex-col gap-4">
           {g.items.map(({ entry: a }) => (
