@@ -1,7 +1,7 @@
-top: [Python, FastAPI, React, TypeScript, PostgreSQL, Docker, REST APIs, SQL]
+top: [Python, TypeScript, "Dafny (formal verification)", PostgreSQL, Docker, REST APIs, SQL]
 groups:
   - name: Languages
-    items: [Python, TypeScript, JavaScript, SQL, C++, "Dafny (formal verification)"]
+    items: [Python, TypeScript, JavaScript, SQL, C++]
   - name: Backend and web
     items: [FastAPI, Django, Node.js / Express, React, REST APIs, SQLAlchemy, JWT auth, OpenAPI / Swagger]
   - name: Data and AI
