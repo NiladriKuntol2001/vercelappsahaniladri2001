@@ -1,4 +1,4 @@
 User-agent: *
 Disallow: /keystatic
 Disallow: /letters/
-Sitemap: https://niladrisaha.vercel.app/sitemap-index.xml
+Sitemap: https://niladrisaha2001.vercel.app/sitemap-index.xml

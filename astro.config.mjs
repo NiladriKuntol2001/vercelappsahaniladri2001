@@ -9,7 +9,7 @@ import tailwindcss from '@tailwindcss/vite';
 // Public pages are pre-built as static HTML. Only the private admin
 // (/keystatic and its API) runs on demand as a Vercel function.
 export default defineConfig({
-  site: 'https://niladrisaha.vercel.app',
+  site: 'https://niladrisaha2001.vercel.app',
   output: 'static',
   // The floating dev toolbar only shows in `npm run dev`; hidden so local previews match the live site.
   devToolbar: { enabled: false },
