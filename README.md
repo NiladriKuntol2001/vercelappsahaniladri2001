@@ -2,7 +2,7 @@
 
 Personal portfolio website of **Niladri Saha**: full-stack developer and M.Sc. Computer Science student at Åbo Akademi University, Turku.
 
-- **Live:** https://niladrisaha2001.vercel.app (once deployed)
+- **Live:** https://niladrisaha2001.vercel.app
 - **Stack:** [Astro](https://astro.build) 7 (static pages), Tailwind CSS 4, TypeScript, [Keystatic](https://keystatic.com) admin, hosted on Vercel.
 
 ## How it works
