@@ -51,7 +51,7 @@ export const ui = {
     },
     about: {
       title: 'About', heading: 'About me', photos: 'Photos', languages: 'Languages', outside: 'Outside work',
-      awards: 'Awards and recognition', certificates: 'Certificates, cards and licences', viewCertificate: 'View certificate',
+      awards: 'Awards and recognition', certificates: 'Certificates, cards and licences', viewCertificate: 'View certificate', viewAttachment: 'Learning outcomes', verify: 'Verify online',
       activities: 'Hackathons, volunteering and clubs', testimonials: 'What colleagues say',
     },
     footer: {},
@@ -92,7 +92,7 @@ export const ui = {
     },
     about: {
       title: 'Minusta', heading: 'Minusta', photos: 'Kuvat', languages: 'Kielet', outside: 'Vapaa-ajalla',
-      awards: 'Palkinnot ja tunnustukset', certificates: 'Todistukset, kortit ja luvat', viewCertificate: 'Näytä todistus',
+      awards: 'Palkinnot ja tunnustukset', certificates: 'Todistukset, kortit ja luvat', viewCertificate: 'Näytä todistus', viewAttachment: 'Osaamistavoitteet', verify: 'Tarkista aitous verkossa',
       activities: 'Hackathonit, vapaaehtoistyö ja kerhot', testimonials: 'Kollegoiden sanomaa',
     },
     footer: {},

@@ -53,7 +53,13 @@ const testimonials = await getTestimonials();
               <p class="font-semibold">{a.title}</p>
               <p class="text-sm text-slate-600 dark:text-slate-400">{[a.issuer, a.date].filter(Boolean).join(' · ')}</p>
               {a.note && <p class="mt-1.5 leading-relaxed">{a.note}</p>}
-              {a.file && <a href={a.file} target="_blank" rel="noopener" class="mt-2 inline-block text-sm font-medium text-accent hover:underline dark:text-blue-300">{t.about.viewCertificate}</a>}
+              {(a.file || a.attachment || a.verifyUrl) && (
+                <p class="mt-2 flex flex-wrap gap-x-5 gap-y-1">
+                  {a.file && <a href={a.file} target="_blank" rel="noopener" class="text-sm font-medium text-accent hover:underline dark:text-blue-300">{t.about.viewCertificate}</a>}
+                  {a.attachment && <a href={a.attachment} target="_blank" rel="noopener" class="text-sm font-medium text-accent hover:underline dark:text-blue-300">{t.about.viewAttachment}</a>}
+                  {a.verifyUrl && <a href={a.verifyUrl} target="_blank" rel="noopener" class="text-sm font-medium text-accent hover:underline dark:text-blue-300">{t.about.verify}</a>}
+                </p>
+              )}
             </li>
           ))}
         </ul>

@@ -303,6 +303,8 @@ export default config({
         date: fields.text({ label: 'Date', description: 'e.g. "Apr 2026" or "In progress"' }),
         note: fields.text({ label: 'Short note', multiline: true }),
         file: pdf('Certificate (PDF or image)', 'certificates'),
+        attachment: pdf('Attachment, e.g. learning outcomes (optional)', 'certificates'),
+        verifyUrl: fields.url({ label: 'Online verification link (optional)' }),
         highlight: show('Highlight on the home page', false),
         order: fields.integer({ label: 'Order (lower comes first)', defaultValue: 10 }),
         isPublic: show('Show on the site'),
